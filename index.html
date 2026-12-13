@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,17 +5,82 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>FocusOS</title>
+    <title>FocusOS - Personal Workspace</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
 
-    <h1>FocusOS</h1>
-    <p>My personal digital workspace.</p>
+    <header class="navbar">
 
-    <button id="test-button">Click me</button>
+        <div class="logo">
+            <h1>FocusOS</h1>
+        </div>
+
+        <div class="nav-actions">
+            <button id="theme-toggle">Theme</button>
+        </div>
+
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome">
+
+    <div>
+        <h2 id="greeting">Good evening, Developer.</h2>
+
+        <p>Your workspace. Your progress. Your journey.</p>
+    </div>
+
+    <div class="datetime">
+        <p id="current-date">Sunday, December 13</p>
+        <p id="current-time">05:51 PM</p>
+    </div>
+
+</section>
+
+    </main>
+<div class="dashboard-grid">
+
+    <section class="card timer-card">
+
+        <h2>Focus Timer</h2>
+
+        <p class="subtitle">Time to concentrate</p>
+
+        <div id="timer">25:00</div>
+
+        <div class="timer-controls">
+            <button id="start-btn">Start</button>
+            <button id="pause-btn">Pause</button>
+            <button id="reset-btn">Reset</button>
+        </div>
+
+    </section>
+
+    <section class="card companion-card">
+
+        <h2>Desk Companion</h2>
+
+        <div id="robot">
+            <div class="robot-face">
+                <div class="eye"></div>
+                <div class="eye"></div>
+            </div>
+        </div>
+
+        <p id="robot-message">
+            Ready to build!
+        </p>
+
+    </section>
+
+</div>
+    <footer>
+        <p>Built by Bibisha Bhattarai</p>
+    </footer>
 
 </body>
 </html>

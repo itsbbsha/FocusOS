@@ -5,4 +5,4 @@ button.addEventListener("click", function () {
     alert("Welcome to FocusOS!");
 });
 
-console.log("FocusOS is running!");
+console.log("FocusOS loaded successfully");
