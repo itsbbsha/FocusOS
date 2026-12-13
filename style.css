@@ -199,3 +199,21 @@ footer {
     }
 
 }
+#robot.focusing .eye {
+    height: 15px;
+    border-radius: 5px;
+}
+
+#robot.happy .eye {
+    height: 20px;
+    border-radius: 50% 50% 20% 20%;
+}
+
+#robot.resting .eye {
+    height: 6px;
+    border-radius: 10px;
+}
+
+#robot .eye {
+    transition: height 0.3s, border-radius 0.3s;
+}
