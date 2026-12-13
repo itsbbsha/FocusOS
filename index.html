@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FocusOS - Your personal gamified productivity workspace">
 
-    <title>FocusOS - Personal Workspace</title>
+    <title>FocusOS | Your Personal Workspace</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -13,73 +14,427 @@
 
 <body>
 
+    <!-- NAVIGATION -->
+
     <header class="navbar">
-
-        <div class="logo">
-            <h1>FocusOS</h1>
-        </div>
-
-        <div class="nav-actions">
-            <button id="theme-toggle">Theme</button>
-        </div>
-
-    </header>
-
-    <main class="dashboard">
-        <section class="welcome">
-
-    <div>
-        <h2 id="greeting">Good evening, Developer.</h2>
-
-        <p>Your workspace. Your progress. Your journey.</p>
-    </div>
-
-    <div class="datetime">
-        <p id="current-date">Sunday, December 13</p>
-        <p id="current-time">05:51 PM</p>
-    </div>
-
-</section>
-
-    </main>
-<div class="dashboard-grid">
-
-    <section class="card timer-card">
-
-        <h2>Focus Timer</h2>
-
-        <p class="subtitle">Time to concentrate</p>
-
-        <div id="timer">25:00</div>
-
-        <div class="timer-controls">
-            <button id="start-btn">Start</button>
-            <button id="pause-btn">Pause</button>
-            <button id="reset-btn">Reset</button>
-        </div>
-
-    </section>
-
-    <section class="card companion-card">
-
-        <h2>Desk Companion</h2>
-
-        <div id="robot">
-            <div class="robot-face">
-                <div class="eye"></div>
-                <div class="eye"></div>
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h1>FocusOS</h1>
+                <span>Personal workspace</span>
             </div>
         </div>
 
-        <p id="robot-message">
-            Ready to build!
-        </p>
+        <div class="nav-actions">
+            <button id="name-btn" class="secondary-btn">
+                Profile
+            </button>
 
-    </section>
+            <button id="theme-toggle" class="secondary-btn"
+                    aria-label="Switch colour theme">
+                ☀ Light
+            </button>
+        </div>
+    </header>
 
-</div>
+    <main class="dashboard">
+        <p id="storage-status" class="storage-status" role="status" hidden></p>
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR PRODUCTIVITY SPACE</p>
+
+                <h2 id="greeting">Welcome, Developer!</h2>
+
+                <p class="muted">
+                    Small steps today. Great things tomorrow.
+                </p>
+            </div>
+
+            <div class="datetime">
+                <p id="current-date"></p>
+                <p id="current-time"></p>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid" aria-label="Your statistics">
+
+            <article class="card stat-card">
+                <span class="stat-icon">⚡</span>
+                <p class="muted">Total experience</p>
+                <h3><span id="xp">0</span> XP</h3>
+            </article>
+
+            <article class="card stat-card">
+                <span class="stat-icon">🏆</span>
+                <p class="muted">Current level</p>
+                <h3>Level <span id="level">1</span></h3>
+            </article>
+
+            <article class="card stat-card">
+                <span class="stat-icon">🔥</span>
+                <p class="muted">Learning streak</p>
+                <h3><span id="streak">0</span> days</h3>
+            </article>
+
+            <article class="card stat-card">
+                <span class="stat-icon">⏱</span>
+                <p class="muted">Focus sessions</p>
+                <h3 id="sessions">0</h3>
+            </article>
+
+        </section>
+
+        <div class="dashboard-grid">
+
+            <!-- FOCUS TIMER -->
+
+            <section class="card timer-card">
+
+                <div class="section-heading">
+                    <h2>Focus Timer</h2>
+                    <span class="tag">POMODORO</span>
+                </div>
+
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-mode="focus">
+                        Focus
+                    </button>
+
+                    <button class="mode-btn" data-mode="short">
+                        Short break
+                    </button>
+
+                    <button class="mode-btn" data-mode="long">
+                        Long break
+                    </button>
+                </div>
+
+                <div class="timer-ring">
+
+                    <svg viewBox="0 0 220 220" aria-hidden="true">
+                        <circle class="ring-track"
+                                cx="110" cy="110" r="98">
+                        </circle>
+
+                        <circle id="timer-ring"
+                                cx="110" cy="110" r="98"
+                                pathLength="100">
+                        </circle>
+                    </svg>
+
+                    <div class="timer-content">
+                        <div id="timer">25:00</div>
+                        <p id="timer-status">Ready to focus</p>
+                    </div>
+
+                </div>
+
+                <div class="timer-controls">
+                    <button id="start-btn">Start</button>
+
+                    <button id="pause-btn" class="secondary-btn">
+                        Pause
+                    </button>
+
+                    <button id="reset-btn" class="secondary-btn">
+                        Reset
+                    </button>
+                </div>
+
+                <p class="muted small">
+                    Complete a focus session to earn 25 XP.
+                </p>
+
+            </section>
+
+            <!-- ROBOT COMPANION -->
+
+            <section class="card companion-card">
+
+                <div class="section-heading">
+                    <h2>Desk Companion</h2>
+                    <span class="online-status">● Online</span>
+                </div>
+
+                <div class="robot-area">
+
+                    <div id="robot" aria-hidden="true">
+
+                        <div class="antenna">
+                            <div class="antenna-light"></div>
+                        </div>
+
+                        <div class="robot-head">
+
+                            <div class="robot-face">
+
+                                <div class="eyes">
+                                    <div class="eye"></div>
+                                    <div class="eye"></div>
+                                </div>
+
+                                <div class="mouth"></div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="robot-body">
+                            <div class="robot-heart">♥</div>
+                        </div>
+
+                        <div class="robot-shadow"></div>
+
+                    </div>
+
+                </div>
+
+                <h3>Meet Pixel</h3>
+
+                <p id="robot-message" aria-live="polite">
+                    Ready to build something amazing!
+                </p>
+
+                <button id="robot-interact" class="secondary-btn">
+                    Say hello 👋
+                </button>
+
+            </section>
+
+            <!-- DAILY MISSIONS -->
+
+            <section class="card missions-card">
+
+                <div class="section-heading">
+                    <h2>Daily Missions</h2>
+                    <span id="mission-percentage">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="mission-progress-bar"></div>
+                </div>
+
+                <p id="mission-progress" class="muted">
+                    0 of 0 missions completed
+                </p>
+
+                <form id="mission-form">
+
+                    <input
+                        type="text"
+                        id="mission-input"
+                        placeholder="What do you want to accomplish?"
+                        aria-label="New mission"
+                        maxlength="100"
+                        required
+                    >
+
+                    <button type="submit">+ Add mission</button>
+
+                </form>
+
+                <div class="mission-filters">
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+                </div>
+
+                <ul id="mission-list"></ul>
+
+                <div id="empty-state">
+                    <div class="empty-icon">✦</div>
+                    <p>No missions to display.</p>
+                    <span class="muted">Make today count!</span>
+                </div>
+
+            </section>
+
+            <!-- LEVEL PROGRESSION -->
+
+            <section class="card level-card">
+
+                <div class="section-heading">
+                    <h2>Level Progress</h2>
+                    <span id="level-badge" class="tag">BEGINNER</span>
+                </div>
+
+                <div class="level-display">
+                    <div class="level-symbol">⚡</div>
+                    <h3 id="level-title">Level 1</h3>
+                    <p id="level-description">Your journey begins.</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="level-progress-bar"></div>
+                </div>
+
+                <p id="level-progress-text" class="muted">
+                    0 / 100 XP
+                </p>
+
+                <div class="reward-info">
+                    <p>Complete a mission <strong>+10 XP</strong></p>
+                    <p>Finish a focus session <strong>+25 XP</strong></p>
+                    <p>Level up <strong>Every 100 XP</strong></p>
+                </div>
+
+            </section>
+
+            <!-- ACTIVITY HEATMAP -->
+
+            <section class="card activity-card">
+
+                <div class="section-heading">
+                    <h2>Learning Activity</h2>
+                    <span class="muted small">Last 84 days</span>
+                </div>
+
+                <p class="muted">
+                    Every completed mission and focus session counts.
+                </p>
+
+                <div class="heatmap-container" aria-hidden="true">
+
+                    <div class="weekday-labels">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+
+                    <div id="activity-grid"></div>
+
+                </div>
+
+                <p id="activity-summary" class="muted small">
+                    No activities recorded yet.
+                </p>
+
+                <details class="activity-details">
+                    <summary>View daily activity counts</summary>
+                    <ul id="activity-dates"></ul>
+                </details>
+
+                <div class="heatmap-legend" aria-hidden="true">
+                    <span>Less</span>
+                    <div class="heat-cell intensity-0"></div>
+                    <div class="heat-cell intensity-1"></div>
+                    <div class="heat-cell intensity-2"></div>
+                    <div class="heat-cell intensity-3"></div>
+                    <div class="heat-cell intensity-4"></div>
+                    <span>More</span>
+                </div>
+
+            </section>
+
+            <!-- GITHUB PROFILE -->
+
+            <section class="card github-card">
+
+                <div class="section-heading">
+                    <h2>Developer Profile</h2>
+                    <span class="tag">GITHUB API</span>
+                </div>
+
+                <p class="muted">
+                    Connect your public GitHub profile.
+                </p>
+
+                <form id="github-form">
+
+                    <input
+                        type="text"
+                        id="github-username"
+                        placeholder="GitHub username"
+                        aria-label="GitHub username"
+                        maxlength="39"
+                        required
+                    >
+
+                    <button type="submit" id="github-submit">
+                        Connect
+                    </button>
+
+                </form>
+
+                <p id="github-status" aria-live="polite"></p>
+
+                <div id="github-profile" hidden>
+
+                    <div class="github-user">
+                        <img id="github-avatar" alt="" hidden referrerpolicy="no-referrer">
+
+                        <div>
+                            <h3 id="github-name"></h3>
+                            <p id="github-login" class="muted"></p>
+                        </div>
+                    </div>
+
+                    <p id="github-bio"></p>
+
+                    <div class="github-stats">
+
+                        <div>
+                            <strong id="github-repos">0</strong>
+                            <span>Repositories</span>
+                        </div>
+
+                        <div>
+                            <strong id="github-followers">0</strong>
+                            <span>Followers</span>
+                        </div>
+
+                        <div>
+                            <strong id="github-following">0</strong>
+                            <span>Following</span>
+                        </div>
+
+                    </div>
+
+                    <a id="github-link"
+                       class="profile-link"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View GitHub profile ↗
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- NOTIFICATIONS -->
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- FOOTER -->
+
     <footer>
-        <p>Built by Bibisha Bhattarai</p>
+        <p>FocusOS · Version 1.0</p>
+        <p>Built with HTML, CSS, JavaScript and curiosity.</p>
+
+        <button id="clear-data" class="text-btn">
+            Reset application data
+        </button>
     </footer>
 
 </body>
