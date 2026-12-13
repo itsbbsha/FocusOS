@@ -1,0 +1,36 @@
+[1mdiff --git a/AGENTS.md b/AGENTS.md[m
+[1mindex e69de29..67d93c0 100644[m
+[1m--- a/AGENTS.md[m
+[1m+++ b/AGENTS.md[m
+[36m@@ -0,0 +1,31 @@[m
+[32m+[m[32m# FocusOS Development Instructions[m
+[32m+[m
+[32m+[m[32m## Project[m
+[32m+[m
+[32m+[m[32mFocusOS is a personal digital workspace for[m
+[32m+[m[32mstudents and developers with a virtual companion.[m
+[32m+[m
+[32m+[m[32m## Technology Stack[m
+[32m+[m
+[32m+[m[32m- HTML5[m
+[32m+[m[32m- CSS3[m
+[32m+[m[32m- Vanilla JavaScript[m
+[32m+[m[32m- LocalStorage[m
+[32m+[m[32m- Git and GitHub[m
+[32m+[m
+[32m+[m[32m## Development Guidelines[m
+[32m+[m
+[32m+[m[32m- I am a beginner learning software engineering.[m
+[32m+[m[32m- Act as my coding mentor.[m
+[32m+[m[32m- Work on one feature at a time.[m
+[32m+[m[32m- Explain your implementation approach first.[m
+[32m+[m[32m- Let me attempt important JavaScript logic myself.[m
+[32m+[m[32m- Explain every unfamiliar concept.[m
+[32m+[m[32m- Keep the code readable and modular.[m
+[32m+[m[32m- Use meaningful variable and function names.[m
+[32m+[m[32m- Follow accessibility and security best practices.[m
+[32m+[m[32m- Do not introduce frameworks or dependencies.[m
+[32m+[m[32m- Ask before making significant changes.[m
+[32m+[m[32m- Never commit or push without my permission.[m
+[32m+[m[32m- Review and test changes before moving forward.[m
+[32m+[m[32m- Never expose API keys or credentials.[m
